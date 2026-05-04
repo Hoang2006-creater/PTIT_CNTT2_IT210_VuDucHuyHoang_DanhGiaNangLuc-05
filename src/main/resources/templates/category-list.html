@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Transport Management</title>
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-3">
+        <h2>Danh sách loại dịch vụ</h2>
+        <a th:href="@{/categories/new}" class="btn btn-success mb-2">+ Thêm</a>
+        <table class="table table-bordered">
+            <tr>
+                <th>ID</th>
+                <th>Tên</th>
+                <th>Giá</th>
+                <th>Thao tác</th>
+            </tr>
+            <tr th:each="c : ${categories}">
+                <td th:text="${c.id}"></td>
+                <td th:text="${c.name}"></td>
+                <td th:text="${c.baseFare}"></td>
+                <td>
+                    <a th:href="@{/categories/edit/{id}(id=${c.id})}" class="btn btn-warning btn-sm">Sửa</a>
+                    <a th:href="@{/categories/delete/{id}(id=${c.id})}"
+                       onclick="return confirm('Xóa?')"
+                       class="btn btn-danger btn-sm">Xóa</a>
+                </td>
+            </tr>
+        </table>
+</div>
+</body>
+</html>

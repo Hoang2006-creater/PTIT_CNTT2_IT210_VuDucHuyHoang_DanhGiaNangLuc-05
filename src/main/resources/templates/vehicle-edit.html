@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Transport Management</title>
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-3">
+    <h2>Sửa xe</h2>
+    <form th:action="@{/vehicles/save}" th:object="${vehicle}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="form-group">
+            <label>Biển số</label>
+            <input class="form-control" th:field="*{licensePlate}">
+        </div>
+
+        <div class="form-group">
+            <label>Tài xế</label>
+            <input class="form-control" th:field="*{driverName}">
+        </div>
+
+        <div class="form-group">
+            <label>Ngày tham gia</label>
+            <input type="date" class="form-control" th:field="*{joinDate}">
+        </div>
+
+        <div class="form-group">
+            <label>Loại dịch vụ</label>
+            <select class="form-control" th:field="*{category}">
+                <option th:each="c : ${categories}"
+                        th:value="${c.id}"
+                        th:text="${c.name}">
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Trạng thái</label>
+            <select class="form-control" th:field="*{isActive}">
+                <option value="true">Đang chạy</option>
+                <option value="false">Tạm nghỉ</option>
+            </select>
+        </div>
+
+        <button class="btn btn-primary">Lưu</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Transport Management</title>
+    <link rel="stylesheet"
+          href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-3">
+        <h2>Danh sách phương tiện</h2>
+        <form th:action="@{/vehicles}" method="get" class="form-inline mb-2">
+            <input type="text" name="keyword" placeholder="Tìm kiếm"
+                   th:value="${keyword}" class="form-control mr-2">
+
+            <select name="categoryId" class="form-control mr-2">
+                <option value="">Tất cả</option>
+                <option th:each="c : ${categories}"
+                        th:value="${c.id}"
+                        th:text="${c.name}">
+                </option>
+            </select>
+
+            <button class="btn btn-primary">Tìm</button>
+        </form>
+
+        <a th:href="@{/vehicles/new}" class="btn btn-success mb-2">+ Thêm xe</a>
+        <table class="table table-bordered">
+            <tr>
+                <th>STT</th>
+                <th>Biển số</th>
+                <th>Tài xế</th>
+                <th>Loại</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+            </tr>
+
+            <tr th:each="v,i : ${vehicles.content}">
+                <td th:text="${i.count}"></td>
+                <td th:text="${v.licensePlate}"></td>
+                <td th:text="${v.driverName}"></td>
+                <td th:text="${v.category != null ? v.category.name : 'Chưa có'}"></td>
+                <td th:text="${v.isActive ? 'Đang chạy' : 'Tạm nghỉ'}"></td>
+                <td>
+                    <a th:href="@{/vehicles/edit/{id}(id=${v.id})}" class="btn btn-warning btn-sm">Sửa</a>
+                    <a th:href="@{/vehicles/delete/{id}(id=${v.id})}"
+                       onclick="return confirm('Xóa?')"
+                       class="btn btn-danger btn-sm">Xóa</a>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>
